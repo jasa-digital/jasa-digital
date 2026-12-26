@@ -1,618 +1,128 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#090d16">
-    <title>Digital Studio — Solusi Jasa Digital Profesional</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --black: #090d16;
-            --dark-surface: #111827;
-            --white: #ffffff;
-            --bg-light: #f8fafc;
-            --orange: #f97316;
-            --orange-dark: #ea580c;
-            --sky: #38bdf8;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
-        }
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-        body {
-            background-color: #cbd5e1;
-            color: var(--text-main);
-            display: flex;
-            justify-content: center;
-            min-height: 100vh;
-        }
-        .app-frame {
-            width: 100%;
-            max-width: 450px;
-            background-color: var(--bg-light);
-            min-height: 100vh;
-            padding-bottom: 78px;
-            position: relative;
-            box-shadow: 0 0 35px rgba(9, 13, 22, 0.18);
-            overflow-x: hidden;
-        }
-
-        /* Header */
-        .header {
-            background-color: var(--black);
-            color: var(--white);
-            padding: 16px 18px;
-            border-bottom: 2.5px solid var(--sky);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .brand-mark {
-            width: 10px;
-            height: 10px;
-            background: var(--orange);
-            border-radius: 3px;
-            box-shadow: 0 0 8px var(--orange);
-        }
-        .brand h1 {
-            font-size: 0.98rem;
-            font-weight: 800;
-            letter-spacing: 0.3px;
-        }
-        .brand p {
-            font-size: 0.7rem;
-            color: #94a3b8;
-        }
-        .user-chip {
-            background: rgba(56, 189, 248, 0.12);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            color: var(--sky);
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 5px 10px;
-            border-radius: 20px;
-            cursor: pointer;
-        }
-
-        /* Kontainer Tab */
-        .tab-view {
-            display: none;
-            padding: 16px;
-            animation: fadeIn 0.2s ease;
-        }
-        .tab-view.active {
-            display: block;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Hero */
-        .hero {
-            background: linear-gradient(135deg, var(--black) 0%, var(--dark-surface) 100%);
-            color: var(--white);
-            padding: 18px;
-            border-radius: 14px;
-            border-left: 3.5px solid var(--orange);
-            border-bottom: 1.5px solid var(--sky);
-            margin-bottom: 18px;
-        }
-        .hero-badge {
-            display: inline-block;
-            font-size: 0.65rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            color: var(--sky);
-            background: rgba(56, 189, 248, 0.12);
-            padding: 3px 8px;
-            border-radius: 4px;
-            margin-bottom: 8px;
-        }
-        .hero h2 {
-            font-size: 0.96rem;
-            font-weight: 700;
-            line-height: 1.4;
-            margin-bottom: 6px;
-        }
-        .hero p {
-            font-size: 0.78rem;
-            color: #cbd5e1;
-            line-height: 1.5;
-        }
-
-        .sec-label {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-        .sec-label h3 {
-            font-size: 0.82rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--black);
-        }
-        .sec-label span {
-            font-size: 0.72rem;
-            color: var(--text-muted);
-        }
-
-        /* Kartu Jasa */
-        .card {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 15px;
-            margin-bottom: 12px;
-            position: relative;
-        }
-        .card-line {
-            position: absolute;
-            top: 0;
-            left: 14px;
-            right: 14px;
-            height: 2px;
-            background: linear-gradient(90deg, var(--orange), var(--sky));
-        }
-        .card-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 8px;
-            margin-bottom: 6px;
-        }
-        .card-title {
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--black);
-            line-height: 1.35;
-        }
-        .pill-tag {
-            font-size: 0.64rem;
-            font-weight: 700;
-            padding: 3px 7px;
-            border-radius: 5px;
-            background: #fff7ed;
-            color: var(--orange);
-            border: 1px solid #fed7aa;
-            white-space: nowrap;
-        }
-        .card-desc {
-            font-size: 0.79rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-            margin-bottom: 12px;
-        }
-        .card-foot {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: 10px;
-            border-top: 1px solid #f1f5f9;
-        }
-        .price small {
-            display: block;
-            font-size: 0.66rem;
-            color: var(--text-muted);
-        }
-        .price strong {
-            font-size: 0.92rem;
-            font-weight: 800;
-            color: var(--black);
-        }
-        .btn-primary {
-            background-color: var(--orange);
-            color: var(--white);
-            border: none;
-            padding: 8px 14px;
-            border-radius: 8px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.15s;
-        }
-        .btn-primary:active {
-            background-color: var(--orange-dark);
-            transform: scale(0.97);
-        }
-
-        /* Halaman Akun (Login / Register) */
-        .auth-box {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-top: 3px solid var(--sky);
-            border-radius: 14px;
-            padding: 18px;
-        }
-        .auth-tabs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            background: #f1f5f9;
-            padding: 4px;
-            border-radius: 8px;
-            margin-bottom: 16px;
-        }
-        .auth-tab-btn {
-            border: none;
-            background: none;
-            padding: 8px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            border-radius: 6px;
-            cursor: pointer;
-        }
-        .auth-tab-btn.active {
-            background: var(--black);
-            color: var(--white);
-        }
-        .field {
-            margin-bottom: 12px;
-        }
-        .field label {
-            display: block;
-            font-size: 0.74rem;
-            font-weight: 700;
-            color: var(--black);
-            margin-bottom: 4px;
-        }
-        .input {
-            width: 100%;
-            padding: 9px 11px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 0.82rem;
-            background: #f8fafc;
-            color: var(--black);
-        }
-        .input:focus {
-            outline: none;
-            border-color: var(--sky);
-            background: var(--white);
-        }
-        .divider {
-            text-align: center;
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            margin: 14px 0;
-            position: relative;
-        }
-        .social-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-        .btn-social {
-            border: 1px solid var(--border);
-            background: var(--white);
-            padding: 8px;
-            border-radius: 8px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: var(--black);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-        .btn-social:active {
-            background: #f1f5f9;
-        }
-        .btn-dark {
-            width: 100%;
-            background: var(--black);
-            color: var(--white);
-            border: none;
-            border-bottom: 2.5px solid var(--orange);
-            padding: 11px;
-            border-radius: 8px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        /* Profil Sudah Login */
-        .profile-card {
-            background: var(--black);
-            color: var(--white);
-            padding: 18px;
-            border-radius: 14px;
-            border-bottom: 3px solid var(--sky);
-            margin-bottom: 14px;
-        }
-        .profile-card h3 {
-            font-size: 0.98rem;
-            margin-bottom: 3px;
-        }
-        .profile-card p {
-            font-size: 0.76rem;
-            color: var(--sky);
-        }
-
-        /* Chat Bot AI Asisten */
-        .chat-container {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            height: 68vh;
-        }
-        .chat-head {
-            background: var(--black);
-            color: var(--white);
-            padding: 12px 14px;
-            border-bottom: 2px solid var(--sky);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .chat-head span {
-            font-size: 0.82rem;
-            font-weight: 700;
-        }
-        .chat-head small {
-            font-size: 0.68rem;
-            color: var(--sky);
-        }
-        .chat-body {
-            flex: 1;
-            padding: 14px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            background: #f8fafc;
-        }
-        .msg {
-            max-width: 84%;
-            padding: 10px 12px;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            line-height: 1.45;
-        }
-        .msg.bot {
-            background: var(--white);
-            color: var(--black);
-            border: 1px solid var(--border);
-            border-left: 3px solid var(--sky);
-            align-self: flex-start;
-        }
-        .msg.user {
-            background: var(--black);
-            color: var(--white);
-            border-bottom: 2px solid var(--orange);
-            align-self: flex-end;
-        }
-        .quick-replies {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            padding: 8px 12px;
-            background: var(--white);
-            border-top: 1px solid var(--border);
-        }
-        .qr-btn {
-            background: #fff7ed;
-            color: var(--orange);
-            border: 1px solid #fed7aa;
-            padding: 5px 10px;
-            border-radius: 16px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .chat-input-bar {
-            display: flex;
-            gap: 6px;
-            padding: 10px;
-            background: var(--white);
-            border-top: 1px solid var(--border);
-        }
-        .chat-input-bar input {
-            flex: 1;
-            padding: 9px 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 0.8rem;
-        }
-        .btn-wa-final {
-            display: block;
-            width: 100%;
-            margin-top: 8px;
-            background: var(--orange);
-            color: var(--white);
-            border: none;
-            padding: 9px;
-            border-radius: 8px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-            text-align: center;
-        }
-
-        /* Navigasi Bawah */
-        .nav-bottom {
-            position: fixed;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            max-width: 450px;
-            background: var(--black);
-            border-top: 2px solid var(--sky);
-            display: flex;
-            justify-content: space-around;
-            padding: 8px 4px 10px 4px;
-            z-index: 200;
-        }
-        .nav-btn {
-            background: none;
-            border: none;
-            color: #94a3b8;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            font-size: 0.7rem;
-            font-weight: 600;
-            padding: 5px 10px;
-            border-radius: 8px;
-            cursor: pointer;
-            width: 31%;
-        }
-        .nav-btn.active {
-            color: var(--white);
-            background: rgba(249, 115, 22, 0.2);
-        }
-        .nav-btn span.ico {
-            font-size: 1.05rem;
-            margin-bottom: 2px;
-        }
-        .toast {
-            position: fixed;
-            top: 70px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--black);
-            color: var(--white);
-            border-left: 3px solid var(--orange);
-            padding: 9px 16px;
-            border-radius: 8px;
-            font-size: 0.76rem;
-            font-weight: 600;
-            z-index: 400;
-            display: none;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.25);
-        }
-    </style>
-</head>
-<body>
-
-<div class="app-frame">
-    <div id="toastMsg" class="toast"></div>
-
-    <!-- Header -->
-    <header class="header">
-        <div class="brand">
-            <span class="brand-mark"></span>
-            <div>
-                <h1>DIGITAL STUDIO</h1>
-                <p>Layanan Digital & Web Profesional</p>
-            </div>
-        </div>
-        <div id="headerUserBadge" class="user-chip" onclick="switchTab('tab-akun', document.getElementById('navAkun'))">
-            Masuk / Daftar
-        </div>
-    </header>
-
-    <!-- TAB 1: JASA DIGITAL -->
-    <section id="tab-jasa" class="tab-view active">
-        <div class="hero">
-            <span class="hero-badge">100% Online & Terverifikasi</span>
-            <h2>Solusi Digital Rapi untuk Usaha & Personal</h2>
-            <p>Silakan pilih layanan di bawah. Anda akan dipandu oleh Asisten Virtual kami sebelum terhubung ke WhatsApp produksi.</p>
-        </div>
-
-        <div class="sec-label">
-            <h3>Katalog Layanan Utama</h3>
-            <span>4 Layanan Aktif</span>
-        </div>
-
         <div class="card">
             <div class="card-line"></div>
-            <div class="card-head">
-                <div class="card-title">Website Profil Usaha & Landing Page</div>
-                <span class="pill-tag">TERLARIS</span>
-            </div>
-            <p class="card-desc">Tampilan modern responsif untuk toko, bengkel, UMKM, atau portofolio. Langsung aktif lewat link browser tanpa perlu instal aplikasi.</p>
-            <div class="card-foot">
-                <div class="price"><small>Mulai dari</small><strong>Rp 75.000</strong></div>
-                <button class="btn-primary" onclick="pilihLayanan('Website Profil Usaha & Landing Page', 'Rp 75.000')">Pesan Sekarang</button>
-            </div>
+            <div class="card-head"><div class="card-title">4. Jasa Bikin Aplikasi Sederhana (.APK)</div><span class="pill-tag">ANDROID</span></div>
+            <p class="card-desc">Aplikasi Android khusus berisi katalog produk, daftar harga, atau profil usaha Anda yang bisa diinstal langsung di HP pelanggan.</p>
+            <ul class="card-points"><li>✓ File siap instal (.APK) dengan ikon & nama usaha Anda</li><li>✓ Navigasi simpel & terhubung langsung ke WhatsApp</li></ul>
+            <div class="card-foot"><div class="price"><small>Mulai dari</small><strong>Rp 150.000</strong></div><button class="btn-primary" onclick="pilihLayanan('Jasa Bikin Aplikasi Sederhana (.APK)', 'Rp 150.000')">Pesan Sekarang</button></div>
         </div>
-
         <div class="card">
             <div class="card-line"></div>
-            <div class="card-head">
-                <div class="card-title">Undangan Digital Web Interaktif</div>
-                <span class="pill-tag">PRAKTIS</span>
-            </div>
-            <p class="card-desc">Undangan pernikahan, khitanan, atau acara syukuran dengan desain elegan, peta lokasi otomatis, dan hitung mundur acara.</p>
-            <div class="card-foot">
-                <div class="price"><small>Mulai dari</small><strong>Rp 65.000</strong></div>
-                <button class="btn-primary" onclick="pilihLayanan('Undangan Digital Web Interaktif', 'Rp 65.000')">Pesan Sekarang</button>
-            </div>
+            <div class="card-head"><div class="card-title">5. Jasa Copywriting & Kata Promosi</div><span class="pill-tag">HEMAT</span></div>
+            <p class="card-desc">Penulisan kalimat promosi yang menarik dan meyakinkan untuk deskripsi produk Shopee/TikTok, status WA, maupun naskah video.</p>
+            <ul class="card-points"><li>✓ Dapat 15 variasi teks promosi siap salin & tempel</li><li>✓ Disesuaikan dengan bahasa target pembeli Anda</li></ul>
+            <div class="card-foot"><div class="price"><small>Harga Paket</small><strong>Rp 35.000</strong></div><button class="btn-primary" onclick="pilihLayanan('Jasa Copywriting & Kata Promosi', 'Rp 35.000')">Pesan Sekarang</button></div>
         </div>
-
-        <div class="card">
-            <div class="card-line"></div>
-            <div class="card-head">
-                <div class="card-title">Paket Copywriting & Skrip Promosi</div>
-                <span class="pill-tag">HEMAT</span>
-            </div>
-            <p class="card-desc">15 naskah promosi siap tempel untuk status WhatsApp, deskripsi produk, dan skrip konten pendek agar calon pembeli lebih yakin.</p>
-            <div class="card-foot">
-                <div class="price"><small>Harga Paket</small><strong>Rp 35.000</strong></div>
-                <button class="btn-primary" onclick="pilihLayanan('Paket Copywriting & Skrip Promosi', 'Rp 35.000')">Pesan Sekarang</button>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="card-line"></div>
-            <div class="card-head">
-                <div class="card-title">Aplikasi Katalog Android (.APK)</div>
-                <span class="pill-tag">BISNIS</span>
-            </div>
-            <p class="card-desc">Aplikasi mobile khusus berisi daftar layanan atau produk usaha Anda sendiri lengkap dengan tombol pemesanan terintegrasi.</p>
-            <div class="card-foot">
-                <div class="price"><small>Mulai dari</small><strong>Rp 150.000</strong></div>
-                <button class="btn-primary" onclick="pilihLayanan('Aplikasi Katalog Android (.APK)', 'Rp 150.000')">Pesan Sekarang</button>
-            </div>
+        <div class="card" style="border-left: 3.5px solid var(--sky);">
+            <div class="card-title" style="margin-bottom:4px;">Butuh Penjelasan Lebih Detail?</div>
+            <p class="card-desc" style="margin-bottom:10px;">Punya permintaan khusus di luar daftar di atas atau ingin tanya-tanya dulu sebelum memesan? Silakan konsultasi lewat Asisten Bot kami.</p>
+            <button class="btn-dark" onclick="pilihLayanan('Konsultasi Kebutuhan Khusus', 'Gratis Tanya')">Hubungi & Konsultasi Sekarang →</button>
         </div>
     </section>
-
-    <!-- TAB 2: ASISTEN BOT (FILTER & KONSULTASI SEBELUM WA) -->
     <section id="tab-bot" class="tab-view">
         <div class="chat-container">
-            <div class="chat-head">
-                <span>🤖 Asisten Digital Studio</span>
-                <small>● Siap Memandu</small>
-            </div>
+            <div class="chat-head"><span>🤖 Asisten Layanan Digital</span><small>● Siap Memandu</small></div>
             <div id="chatMessages" class="chat-body">
-                <div class="msg bot">
-                    Halo! Saya asisten virtual <strong>Digital Studio</strong>. Sebelum terhubung ke WhatsApp admin, saya akan bantu mencatat detail pesanan Anda agar bebas antrean.
-                </div>
-                <div class="msg bot">
-                    Silakan pilih salah satu layanan di menu <strong>Layanan</strong>, atau ketik langsung kebutuhan Anda di bawah ini.
-                </div>
+                <div class="msg bot">Halo! Saya asisten virtual yang akan membantu mencatat kebutuhan Anda sebelum terhubung ke WhatsApp admin kami.</div>
+                <div class="msg bot">Silakan pilih jasa di menu <strong>Layanan</strong>, atau pilih pertanyaan cepat di bawah ini.</div>
             </div>
             <div id="quickReplies" class="quick-replies">
-                <button class="qr-btn" onclick="kirimCepat('Tanya Cara Kerja')">Cara Kerja</button>
+                <button class="qr-btn" onclick="kirimCepat('Cara Pemesanan')">Cara Pesan</button>
                 <button class="qr-btn" onclick="kirimCepat('Metode Pembayaran')">Pembayaran</button>
-                <button class="qr-btn" onclick="kirimCepat('Estimasi Waktu Jadi')">Waktu Pengerjaan</button>
+                <button class="qr-btn" onclick="kirimCepat('Lama Pengerjaan')">Lama Pengerjaan</button>
             </div>
             <form class="chat-input-bar" onsubmit="kirimPesanBot(event)">
-                <input type="text" id="botInput" p
+                <input type="text" id="botInput" placeholder="Ketik jawaban atau pertanyaan Anda..." autocomplete="off">
+                <button type="submit" class="btn-primary">Kirim</button>
+            </form>
+        </div>
+    </section>
+    <section id="tab-akun" class="tab-view">
+        <div id="authSection" class="auth-box">
+            <div class="auth-tabs">
+                <button id="btnTabDaftar" class="auth-tab-btn active" onclick="toggleAuthMode('daftar')">Daftar Akun Baru</button>
+                <button id="btnTabMasuk" class="auth-tab-btn" onclick="toggleAuthMode('masuk')">Masuk Akun</button>
+            </div>
+            <form id="formDaftar" onsubmit="prosesDaftar(event)">
+                <div class="field"><label>Nama Lengkap / Usaha *</label><input type="text" id="regNama" class="input" placeholder="Masukkan nama Anda" required minlength="3"></div>
+                <div class="field"><label>Username *</label><input type="text" id="regUser" class="input" placeholder="Buat username (tanpa spasi)" required minlength="4"></div>
+                <div class="field"><label>Password *</label><input type="password" id="regPass" class="input" placeholder="Minimal 6 karakter" required minlength="6"></div>
+                <button type="submit" class="btn-dark">Buat Akun Pelanggan</button>
+            </form>
+            <form id="formMasuk" style="display:none;" onsubmit="prosesMasuk(event)">
+                <div class="field"><label>Username *</label><input type="text" id="logUser" class="input" placeholder="Masukkan username terdaftar" required></div>
+                <div class="field"><label>Password *</label><input type="password" id="logPass" class="input" placeholder="Masukkan password" required></div>
+                <button type="submit" class="btn-dark">Masuk ke Aplikasi</button>
+            </form>
+            <div class="divider">atau masuk cepat menggunakan</div>
+            <div class="social-row">
+                <button type="button" class="btn-social" onclick="loginSosial('Google')">G &nbsp;Akun Google</button>
+                <button type="button" class="btn-social" onclick="loginSosial('Facebook')">f &nbsp;Facebook</button>
+            </div>
+        </div>
+        <div id="profileSection" style="display:none;">
+            <div class="profile-card"><h3 id="profNama">Pelanggan Terdaftar</h3><p id="profUser">@username • Status Terverifikasi</p></div>
+            <div class="card">
+                <div class="card-title" style="margin-bottom:8px;">Metode Pembayaran Resmi</div>
+                <p class="card-desc" style="margin-bottom:6px;">• <strong>QRIS Instan:</strong> DANA & GoPay</p>
+                <p class="card-desc" style="margin-bottom:6px;">• <strong>Transfer Bank:</strong> SeaBank & Permata Bank</p>
+                <p class="card-desc" style="margin-bottom:0;">• <strong>E-Wallet:</strong> GoPay, DANA, OVO, LinkAja</p>
+            </div>
+            <button class="btn-dark" style="background:#1e293b;" onclick="keluarAkun()">Keluar dari Akun</button>
+        </div>
+    </section>
+    <nav class="nav-bottom">
+        <button id="navJasa" class="nav-btn active" onclick="switchTab('tab-jasa', this)"><span class="ico">❖</span><span>Layanan</span></button>
+        <button id="navBot" class="nav-btn" onclick="switchTab('tab-bot', this)"><span class="ico">◈</span><span>Asisten Bot</span></button>
+        <button id="navAkun" class="nav-btn" onclick="switchTab('tab-akun', this)"><span class="ico">◉</span><span>Akun Saya</span></button>
+    </nav>
+</div>
+<script>
+    const _0xwa = "NjI4MzE0NzMzMTM0MA==";
+    let pesananAktif = null, tahapBot = 0, detailKonsepUser = "", metodeBayarUser = "";
+    function showToast(p) { const el = document.getElementById('toastMsg'); el.textContent = p; el.style.display = 'block'; setTimeout(() => { el.style.display = 'none'; }, 2800); }
+    function switchTab(id, btn) { document.querySelectorAll('.tab-view').forEach(t => t.classList.remove('active')); document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active')); document.getElementById(id).classList.add('active'); if (btn) btn.classList.add('active'); window.scrollTo(0, 0); }
+    function cekStatusAkun() {
+        const u = JSON.parse(localStorage.getItem('ds_user'));
+        if (u) { document.getElementById('headerUserBadge').textContent = '● ' + u.username; document.getElementById('authSection').style.display = 'none'; document.getElementById('profileSection').style.display = 'block'; document.getElementById('profNama').textContent = u.nama; document.getElementById('profUser').textContent = '@' + u.username + ' • Akun Aktif'; }
+        else { document.getElementById('headerUserBadge').textContent = 'Masuk / Daftar'; document.getElementById('authSection').style.display = 'block'; document.getElementById('profileSection').style.display = 'none'; }
+    }
+    function toggleAuthMode(m) {
+        document.getElementById('formDaftar').style.display = m === 'daftar' ? 'block' : 'none';
+        document.getElementById('formMasuk').style.display = m === 'masuk' ? 'block' : 'none';
+        document.getElementById('btnTabDaftar').classList.toggle('active', m === 'daftar');
+        document.getElementById('btnTabMasuk').classList.toggle('active', m === 'masuk');
+    }
+    function prosesDaftar(e) { e.preventDefault(); const nama = document.getElementById('regNama').value.trim(), username = document.getElementById('regUser').value.trim().toLowerCase().replace(/\s+/g, ''), pass = document.getElementById('regPass').value; localStorage.setItem('ds_user', JSON.stringify({ nama, username, pass })); cekStatusAkun(); showToast('Akun berhasil dibuat!'); setTimeout(() => switchTab('tab-jasa', document.getElementById('navJasa')), 900); }
+    function prosesMasuk(e) { e.preventDefault(); const s = JSON.parse(localStorage.getItem('ds_user')), u = document.getElementById('logUser').value.trim().toLowerCase(), p = document.getElementById('logPass').value; if (s && s.username === u && s.pass === p) { cekStatusAkun(); showToast('Berhasil masuk!'); switchTab('tab-jasa', document.getElementById('navJasa')); } else { showToast('Akun belum terdaftar. Silakan daftar dulu.'); } }
+    function loginSosial(prov) { const n = prompt(`Masukkan Nama Anda untuk masuk via ${prov}:`); if (n && n.trim().length >= 3) { localStorage.setItem('ds_user', JSON.stringify({ nama: n.trim(), username: n.trim().toLowerCase().replace(/\s+/g, '') + '_' + prov.toLowerCase(), pass: 'social' })); cekStatusAkun(); showToast(`Terhubung dengan ${prov}!`); switchTab('tab-jasa', document.getElementById('navJasa')); } }
+    function keluarAkun() { localStorage.removeItem('ds_user'); cekStatusAkun(); showToast('Keluar dari akun.'); }
+    function pilihLayanan(namaJasa, harga) {
+        const u = JSON.parse(localStorage.getItem('ds_user'));
+        if (!u) { showToast('Daftar/masuk akun dulu sebelum memesan.'); switchTab('tab-akun', document.getElementById('navAkun')); return; }
+        pesananAktif = { namaJasa, harga }; tahapBot = 1; switchTab('tab-bot', document.getElementById('navBot'));
+        tambahPesanBot(`Halo <strong>${u.nama}</strong>! Anda memilih <strong>${namaJasa}</strong> (${harga}).<br><br>Langkah 1/2: Ceritakan singkat apa yang ingin Anda buat?`);
+        document.getElementById('quickReplies').innerHTML = '';
+    }
+    function tambahPesanBot(html, isUser = false) { const b = document.getElementById('chatMessages'), d = document.createElement('div'); d.className = 'msg ' + (isUser ? 'user' : 'bot'); d.innerHTML = html; b.appendChild(d); b.scrollTop = b.scrollHeight; }
+    function kirimCepat(t) { tambahPesanBot(t, true); setTimeout(() => { if (t === 'Cara Pemesanan') tambahPesanBot('1. Daftar akun.<br>2. Pilih jasa & jawab 2 pertanyaan singkat saya.<br>3. Lanjut ke WhatsApp admin.'); else if (t === 'Metode Pembayaran') tambahPesanBot('Mendukung <strong>QRIS (DANA/GoPay)</strong>, <strong>SeaBank, Permata Bank</strong>, serta OVO/LinkAja.'); else tambahPesanBot('Selesai dalam <strong>1 hingga 24 jam</strong> setelah data dikonfirmasi.'); }, 350); }
+    function kirimPesanBot(e) {
+        e.preventDefault(); const inp = document.getElementById('botInput'), t = inp.value.trim(); if (!t) return; tambahPesanBot(t, true); inp.value = '';
+        setTimeout(() => {
+            if (tahapBot === 1) { if (t.length < 6) { tambahPesanBot('Mohon jelaskan minimal 6 huruf agar mudah dipahami.'); return; } detailKonsepUser = t; tahapBot = 2; tambahPesanBot('Langkah 2/2: Pilih metode pembayaran yang Anda rencanakan:'); document.getElementById('quickReplies').innerHTML = `<button class="qr-btn" onclick="pilihBayarBot('QRIS (DANA / GoPay)')">QRIS DANA/GoPay</button><button class="qr-btn" onclick="pilihBayarBot('SeaBank / Permata')">Transfer Bank</button><button class="qr-btn" onclick="pilihBayarBot('E-Wallet Lainnya')">OVO / LinkAja</button>`; }
+            else if (tahapBot === 2) pilihBayarBot(t);
+            else tambahPesanBot('Silakan pilih layanan di menu <strong>Layanan</strong> untuk memesan ya!');
+        }, 400);
+    }
+    function pilihBayarBot(m) {
+        metodeBayarUser = m; tahapBot = 3; document.getElementById('quickReplies').innerHTML = ''; const u = JSON.parse(localStorage.getItem('ds_user'));
+        tambahPesanBot(`✅ <strong>Ringkasan Pesanan:</strong><br>• Nama: ${u.nama}<br>• Layanan: ${pesananAktif.namaJasa}<br>• Detail: ${detailKonsepUser}<br>• Bayar: ${metodeBayarUser}<button class="btn-wa-final" onclick="bukaWhatsAppResmi()">Hubungi WhatsApp Admin →</button>`);
+    }
+    function bukaWhatsAppResmi() {
+        const u = JSON.parse(localStorage.getItem('ds_user'));
+        const msg = `*PESANAN JASA DIGITAL*\n• *Nama:* ${u.nama} (@${u.username})\n• *Layanan:* ${pesananAktif.namaJasa} (${pesananAktif.harga})\n• *Kebutuhan:* ${detailKonsepUser}\n• *Pembayaran:* ${metodeBayarUser}\n\nHalo Admin, pesanan saya sudah terverifikasi Asisten Bot.`;
+        window.open(`https://wa.me/${atob(_0xwa)}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+    cekStatusAkun();
+</script>
+</body>
+</html>
