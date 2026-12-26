@@ -2,192 +2,366 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nusantara Hijau Logistik - Mengantar Masa Depan, Menjaga Bumi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f766e">
+    <title>Layanan Digital & Belanja Praktis</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
         body {
-            line-height: 1.6;
-            color: #333;
-            background-color: #f9fbf9;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding-bottom: 90px;
+            max-width: 500px;
+            margin: 0 auto;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
         }
-        header {
-            background-color: #1b4332;
-            color: #fff;
-            padding: 1rem 5%;
+        /* Header Aplikasi */
+        .app-header {
+            background: linear-gradient(135deg, #0f766e, #115e59);
+            color: #ffffff;
+            padding: 22px 20px 26px 20px;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2);
+        }
+        .app-header h1 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .app-header p {
+            font-size: 0.95rem;
+            color: #ccfbf1;
+        }
+
+        /* Kontainer Halaman */
+        .page {
+            display: none;
+            padding: 20px 16px;
+            animation: fadeIn 0.25s ease;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Banner Informasi Ramah Pengguna */
+        .info-banner {
+            background-color: #ffffff;
+            border-left: 5px solid #0f766e;
+            padding: 16px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .info-banner h2 {
+            font-size: 1.05rem;
+            color: #0f766e;
+            margin-bottom: 6px;
+        }
+        .info-banner p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #334155;
+        }
+
+        /* Kartu Layanan / Produk */
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: #1e293b;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+        .badge {
+            display: inline-block;
+            background-color: #ccfbf1;
+            color: #0f766e;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+        .card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            color: #0f172a;
+        }
+        .card p {
+            font-size: 0.98rem;
+            line-height: 1.55;
+            color: #475569;
+            margin-bottom: 14px;
+        }
+        .price {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #0f766e;
+            margin-bottom: 14px;
+        }
+
+        /* Tombol Besar Mudah Ditekan */
+        .btn-wa {
+            display: block;
+            width: 100%;
+            background-color: #16a34a;
+            color: #ffffff;
+            text-align: center;
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 700;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(22, 163, 74, 0.25);
+        }
+        .btn-wa:active {
+            transform: scale(0.98);
+            background-color: #15803d;
+        }
+
+        /* Slot Toko Affiliate (Persiapan) */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .shop-box {
+            background: #ffffff;
+            border: 2px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 20px 14px;
+            text-align: center;
+        }
+        .shop-box strong {
+            display: block;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            color: #1e293b;
+        }
+        .shop-box span {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        /* Info Pembayaran */
+        .pay-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
+            padding: 14px 0;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 1rem;
         }
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            letter-spacing: 1px;
+        .pay-item:last-child {
+            border-bottom: none;
         }
-        nav a {
-            color: #fff;
-            text-decoration: none;
-            margin-left: 20px;
-            font-size: 0.95rem;
-            transition: color 0.3s;
+        .pay-label {
+            font-weight: 700;
+            color: #0f172a;
         }
-        nav a:hover {
-            color: #95d5b2;
+        .pay-val {
+            color: #0f766e;
+            font-weight: 600;
         }
-        .hero {
-            background: linear-gradient(rgba(27, 67, 50, 0.85), rgba(45, 106, 79, 0.85)), url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1350&q=80') center/cover;
-            color: #fff;
-            text-align: center;
-            padding: 100px 20px;
+
+        /* Navigasi Bawah Seperti Aplikasi Android */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 500px;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 6px 14px 6px;
+            border-top: 1px solid #e2e8f0;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.05);
+            z-index: 200;
         }
-        .hero h1 {
-            font-size: 2.8rem;
-            margin-bottom: 15px;
+        .nav-btn {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #64748b;
+            padding: 6px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 32%;
         }
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 700px;
-            margin: 0 auto 30px;
+        .nav-btn.active {
+            color: #0f766e;
+            background-color: #f0fdfa;
         }
-        .btn {
-            background-color: #52b788;
-            color: #fff;
-            padding: 12px 28px;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: background 0.3s;
-        }
-        .btn:hover {
-            background-color: #40916c;
-        }
-        section {
-            padding: 60px 5%;
-            max-width: 1200px;
-            margin: auto;
-        }
-        h2 {
-            text-align: center;
-            color: #1b4332;
-            margin-bottom: 40px;
-            font-size: 2rem;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-        }
-        .card {
-            background: #fff;
-            padding: 25px;
-            border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            border-top: 4px solid #52b788;
-        }
-        .card h3 {
-            color: #2d6a4f;
-            margin-bottom: 10px;
-        }
-        .about-box {
-            background: #e9f5ee;
-            padding: 30px;
-            border-radius: 8px;
-            text-align: center;
-        }
-        .team-role {
-            color: #52b788;
-            font-weight: bold;
-            font-size: 0.9rem;
-            margin-bottom: 8px;
-        }
-        footer {
-            background-color: #1b4332;
-            color: #d8f3dc;
-            text-align: center;
-            padding: 30px 20px;
-            margin-top: 40px;
+        .nav-icon {
+            font-size: 1.4rem;
+            margin-bottom: 4px;
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="logo">NHL | Nusantara Hijau Logistik</div>
-        <nav>
-            <a href="#tentang">Tentang Kami</a>
-            <a href="#layanan">Layanan</a>
-            <a href="#tim">Kepemimpinan</a>
-            <a href="#kontak">Kontak</a>
-        </nav>
-    </header>
-
-    <div class="hero">
-        <h1>Mengantar Masa Depan, Menjaga Bumi</h1>
-        <p>Solusi pengiriman barang rendah emisi dan rantai pasok bebas karbon berbasis kendaraan listrik serta AI di seluruh Indonesia.</p>
-        <a href="#layanan" class="btn">Jelajahi Layanan Kami</a>
+    <!-- Bagian Atas -->
+    <div class="app-header">
+        <h1>Pusat Layanan Digital</h1>
+        <p>Cepat, Rapi & Langsung Dibantu Sampai Jadi</p>
     </div>
 
-    <section id="tentang">
-        <h2>Tentang Kami</h2>
-        <div class="about-box">
-            <p>Didirikan pada tahun <strong>2023</strong> di Jakarta Selatan dengan pusat distribusi utama di Bandung dan Surabaya, <strong>Nusantara Hijau Logistik (NHL)</strong> hadir untuk menjadi tulang punggung rantai pasok bebas karbon di Asia Tenggara. Kami membantu perusahaan <em>e-commerce</em>, merek ramah lingkungan, dan korporasi mencapai target ESG mereka tanpa mengorbankan kecepatan pengiriman.</p>
+    <!-- HALAMAN 1: LAYANAN JASA (Fokus Utama Uang Cepat) -->
+    <div id="page-jasa" class="page active">
+        <div class="info-banner">
+            <h2>Cara Pesan Sangat Mudah:</h2>
+            <p>1. Pilih layanan yang Anda butuhkan.<br>
+               2. Tekan tombol hijau <strong>Pesan via WhatsApp</strong>.<br>
+               3. Kami kerjakan sampai selesai & siap pakai.</p>
         </div>
-    </section>
 
-    <section id="layanan">
-        <h2>Produk & Layanan Utama</h2>
-        <div class="grid">
-            <div class="card">
-                <h3>NHL Eco-Fleet</h3>
-                <p>Layanan pengiriman <em>last-mile</em> menggunakan armada motor dan van listrik untuk bisnis ritel serta <em>e-commerce</em> dengan nol emisi gas buang.</p>
+        <div class="section-title">Pilih Layanan Anda</div>
+
+        <div class="card">
+            <span class="badge">PALING LARIS</span>
+            <h3>1. Website Usaha / Undangan Digital</h3>
+            <p>Cocok untuk profil toko, bengkel, warung makan, atau undangan acara. Bisa langsung dibuka lewat link HP tanpa instal aplikasi.</p>
+            <div class="price">Mulai Rp 75.000</div>
+            <button class="btn-wa" onclick="pesanWA('Website Usaha / Undangan Digital')">💬 Pesan via WhatsApp</button>
+        </div>
+
+        <div class="card">
+            <span class="badge">UNTUK PENJUAL ONLINE</span>
+            <h3>2. Paket Kata-Kata Promosi & Deskripsi</h3>
+            <p>Bingung menulis kalimat jualan yang menarik pembeli? Kami buatkan 15 naskah promosi siap tempel untuk WA, TikTok, dan Shopee.</p>
+            <div class="price">Rp 35.000</div>
+            <button class="btn-wa" onclick="pesanWA('Paket Kata-Kata Promosi')">💬 Pesan via WhatsApp</button>
+        </div>
+
+        <div class="card">
+            <span class="badge">KHUSUS BISNIS</span>
+            <h3>3. Aplikasi Katalog Android (.APK)</h3>
+            <p>Aplikasi khusus berisi daftar produk atau layanan usaha Anda sendiri, dilengkapi tombol pemesanan langsung ke WhatsApp.</p>
+            <div class="price">Mulai Rp 150.000</div>
+            <button class="btn-wa" onclick="pesanWA('Aplikasi Katalog Android')">💬 Pesan via WhatsApp</button>
+        </div>
+    </div>
+
+    <!-- HALAMAN 2: TOKO REKOMENDASI (Slot Shopee & TikTok) -->
+    <div id="page-toko" class="page">
+        <div class="info-banner">
+            <h2>Etalase Pilihan Hemat</h2>
+            <p>Daftar barang pilihan terbaik yang bisa langsung Anda beli melalui aplikasi resmi Shopee atau TikTok Shop.</p>
+        </div>
+
+        <div class="section-title">2 Toko Resmi Kami</div>
+        <div class="shop-grid">
+            <div class="shop-box">
+                <strong>🛍️ Etalase Shopee</strong>
+                <span>Segera Hadir<br>(Sedang Disiapkan)</span>
             </div>
-            <div class="card">
-                <h3>CarbonTrack API</h3>
-                <p>Perangkat lunak terintegrasi yang memungkinkan klien melacak, mengukur, dan melaporkan pengurangan jejak karbon dari setiap paket secara <em>real-time</em>.</p>
-            </div>
-            <div class="card">
-                <h3>GreenHub Warehousing</h3>
-                <p>Fasilitas pergudangan pintar berstandar modern yang 100% ditenagai oleh panel surya dan sistem manajemen inventaris berbasis AI.</p>
+            <div class="shop-box">
+                <strong>🎵 Etalase TikTok</strong>
+                <span>Segera Hadir<br>(Sedang Disiapkan)</span>
             </div>
         </div>
-    </section>
 
-    <section id="tim">
-        <h2>Struktur Kepemimpinan</h2>
-        <div class="grid">
-            <div class="card">
-                <h3>Arka Pratama</h3>
-                <div class="team-role">Chief Executive Officer (CEO)</div>
-                <p>Mantan eksekutif rantai pasok dengan pengalaman lebih dari 15 tahun dalam transformasi logistik regional.</p>
+        <div class="card" style="margin-top: 20px; text-align: center;">
+            <h3>Ingin Titip Cari Barang Murah?</h3>
+            <p>Jika Anda sedang mencari barang tertentu dan ingin dicarikan yang paling murah serta terpercaya, hubungi kami langsung.</p>
+            <button class="btn-wa" onclick="pesanWA('Bantuan Cari Barang Belanja')">💬 Tanya via WhatsApp</button>
+        </div>
+    </div>
+
+    <!-- HALAMAN 3: PEMBAYARAN & BANTUAN -->
+    <div id="page-bayar" class="page">
+        <div class="info-banner">
+            <h2>Pembayaran Aman & Mudah</h2>
+            <p>Pembayaran dilakukan setelah pesanan Anda kami konfirmasi melalui WhatsApp resmi.</p>
+        </div>
+
+        <div class="card">
+            <h3>Metode Pembayaran Tersedia</h3>
+            <div class="pay-item">
+                <span class="pay-label">QRIS (Semua Bank/E-Wallet)</span>
+                <span class="pay-val">DANA & GoPay</span>
             </div>
-            <div class="card">
-                <h3>Larasati Wijaya</h3>
-                <div class="team-role">Chief Technology Officer (CTO)</div>
-                <p>Pakar sistem kecerdasan buatan (AI) dan infrastruktur ekosistem mobilitas listrik.</p>
+            <div class="pay-item">
+                <span class="pay-label">Transfer Bank</span>
+                <span class="pay-val">SeaBank & Permata</span>
             </div>
-            <div class="card">
-                <h3>Bima Santoso</h3>
-                <div class="team-role">Chief Operating Officer (COO)</div>
-                <p>Spesialis operasional logistik skala besar dan efisiensi jaringan distribusi nasional.</p>
+            <div class="pay-item">
+                <span class="pay-label">Dompet Digital</span>
+                <span class="pay-val">GoPay, DANA, OVO, LinkAja</span>
             </div>
         </div>
-    </section>
 
-    <footer id="kontak">
-        <p><strong>PT Nusantara Hijau Logistik</strong></p>
-        <p>Kantor Pusat: Jakarta Selatan | Hub: Bandung & Surabaya</p>
-        <p>Email: halo@nusantarahijau.co.id | Telp: (021) 555-0199</p>
-        <br>
-        <p style="font-size: 0.85rem;">&copy; 2026 Nusantara Hijau Logistik. Seluruh Hak Cipta Dilindungi.</p>
-    </footer>
+        <div class="card">
+            <h3>Butuh Bantuan Langsung?</h3>
+            <p>Jangan ragu bertanya terlebih dahulu sebelum memesan. Konsultasi gratis.</p>
+            <button class="btn-wa" onclick="pesanWA('Konsultasi / Bertanya Dulu')">💬 Chat Admin Sekarang</button>
+        </div>
+    </div>
+
+    <!-- Navigasi Bawah -->
+    <nav class="bottom-nav">
+        <button class="nav-btn active" onclick="bukaHalaman('page-jasa', this)">
+            <span class="nav-icon">🛠️</span>
+            <span>Layanan</span>
+        </button>
+        <button class="nav-btn" onclick="bukaHalaman('page-toko', this)">
+            <span class="nav-icon">🛍️</span>
+            <span>Belanja</span>
+        </button>
+        <button class="nav-btn" onclick="bukaHalaman('page-bayar', this)">
+            <span class="nav-icon">💳</span>
+            <span>Pembayaran</span>
+        </button>
+    </nav>
+
+    <script>
+        // GANTI NOMOR DI BAWAH INI DENGAN NOMOR WA KAMU (Format 628...)
+        const NOMOR_WHATSAPP = "6281234567890";
+
+        function bukaHalaman(idHalaman, tombol) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(idHalaman).classList.add('active');
+            tombol.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function pesanWA(namaLayanan) {
+            const pesan = `Halo Admin, saya tertarik dan ingin bertanya tentang *${namaLayanan}*. Mohon infonya ya.`;
+            const url = `https://wa.me/${NOMOR_WHATSAPP}?text=${encodeURIComponent(pesan)}`;
+            window.open(url, '_blank');
+        }
+    </script>
 
 </body>
 </html>
